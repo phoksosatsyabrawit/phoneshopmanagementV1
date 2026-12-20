@@ -2,6 +2,8 @@ package com.psb.phoneshopV1.entity.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,9 +22,14 @@ public class BrandController {
 	private BrandService brandService;
 	
 	@PostMapping
-	public ResponseEntity<?> save(@RequestBody BrandDTO branDto) {
-		Brand brand = BrandMapper.toBrand(branDto);
-		brand = brandService.create(brand);
-		return ResponseEntity.ok(brand);
+	public ResponseEntity<?> save(@RequestBody BrandDTO brandDto) { 
+		Brand brand = BrandMapper.toBrand(brandDto);
+		return ResponseEntity.ok(brandService.create(brand));
+	}
+	
+	@GetMapping("{id}")
+	public ResponseEntity<?> get(@PathVariable("id") Integer brandId){
+		Brand brand = brandService.get(brandId);
+		return ResponseEntity.ok(BrandMapper.toBrandDto(brand));
 	}
 }
