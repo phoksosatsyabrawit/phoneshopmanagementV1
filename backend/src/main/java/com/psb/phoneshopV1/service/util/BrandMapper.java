@@ -10,4 +10,11 @@ public class BrandMapper {
 		brand.setName(dto.getName());
 		return brand;
 	}
+	
+	public static BrandDTO toBrandDto(Brand entity) {
+		BrandDTO branDto = new BrandDTO();
+		branDto.setId(entity.getId());
+		branDto.setName(entity.getName());
+		return branDto;
+	}
 }
