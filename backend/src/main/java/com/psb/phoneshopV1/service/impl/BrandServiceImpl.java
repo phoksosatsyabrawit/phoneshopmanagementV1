@@ -1,6 +1,6 @@
 package com.psb.phoneshopV1.service.impl;
 
-import java.util.Optional;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,11 +24,13 @@ public class BrandServiceImpl implements BrandService {
 
 	@Override
 	public Brand get(Integer id) {
-		Optional<Brand> brandId = brandRepository.findById(id);
-		if(brandId.isPresent()) {
-			return brandId.get();
-		}
-		throw new HttpClientErrorException(HttpStatus.NOT_FOUND, "brands" + id + "not found.");
+		return brandRepository.findById(id)
+				.orElseThrow(() -> new HttpClientErrorException(HttpStatus.NOT_FOUND, "Brand with id: %d not found.".formatted(id)));
+	}
+
+	@Override
+	public List<Brand> gets() {
+		return brandRepository.findAll();
 	}
 
 }

@@ -1,5 +1,7 @@
 package com.psb.phoneshopV1.entity.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,5 +33,11 @@ public class BrandController {
 	public ResponseEntity<?> get(@PathVariable("id") Integer brandId){
 		Brand brand = brandService.get(brandId);
 		return ResponseEntity.ok(BrandMapper.toBrandDto(brand));
+	}
+	
+	@GetMapping
+	public ResponseEntity<?> gets(){
+		List<Brand> brands = brandService.gets();
+		return ResponseEntity.ok(brands);
 	}
 }
