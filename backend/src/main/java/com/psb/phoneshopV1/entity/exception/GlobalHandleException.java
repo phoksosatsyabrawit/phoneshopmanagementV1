@@ -9,6 +9,7 @@ public class GlobalHandleException {
 
 	@ExceptionHandler(ApiException.class)
 	public ResponseEntity<?> ApiHandle(ApiException e){
-		return ResponseEntity.status(e.getStatus()).body(e.getMessage());
+		ErrorResponseException err = new ErrorResponseException(e.getStatus(), e.getMessage());
+		return ResponseEntity.status(e.getStatus()).body(err);
 	}
 }

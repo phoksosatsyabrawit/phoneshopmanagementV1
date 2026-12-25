@@ -11,7 +11,6 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 public class ApiException extends RuntimeException {
-	
 	private HttpStatus status;
 	private String message;
 

@@ -25,7 +25,7 @@ public class BrandServiceImpl implements BrandService {
 	@Override
 	public Brand get(Integer id) {
 		return brandRepository.findById(id)
-				.orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Brand id with %d not found.".formatted(id)));
+				.orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Brand with id: %d not found.".formatted(id)));
 	}
 
 	@Override
