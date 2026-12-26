@@ -42,4 +42,10 @@ public class BrandServiceImpl implements BrandService {
 		return brandRepository.save(brand);
 	}
 
+	@Override
+	public void delete(Integer id) {
+		Brand brand = get(id);
+		brandRepository.delete(brand);
+	}
+
 }

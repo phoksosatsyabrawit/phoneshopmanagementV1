@@ -10,4 +10,5 @@ public interface BrandService {
 	Brand get(Integer id);
 	List<Brand> gets();
 	Brand update(Integer id, BrandDTO dto);
+	void delete(Integer id);
 }
