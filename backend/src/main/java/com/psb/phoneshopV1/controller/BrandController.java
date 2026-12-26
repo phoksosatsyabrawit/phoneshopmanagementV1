@@ -1,6 +1,7 @@
 package com.psb.phoneshopV1.controller;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,8 +43,8 @@ public class BrandController {
 	
 	@GetMapping
 	public ResponseEntity<?> gets(){
-		List<Brand> brands = brandService.gets();
-		return ResponseEntity.ok(brands);
+		List<Brand> ListBrands = brandService.gets().stream().collect(Collectors.toList());
+		return ResponseEntity.ok(ListBrands);
 	}
 	
 	@PutMapping("{id}")
