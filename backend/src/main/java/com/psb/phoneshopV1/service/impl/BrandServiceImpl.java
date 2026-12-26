@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import com.psb.phoneshopV1.entity.Brand;
-import com.psb.phoneshopV1.entity.exception.ApiException;
+import com.psb.phoneshopV1.exception.ApiException;
 import com.psb.phoneshopV1.repository.BrandRepository;
 import com.psb.phoneshopV1.service.BrandService;
 

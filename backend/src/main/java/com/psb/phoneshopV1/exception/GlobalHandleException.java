@@ -1,4 +1,4 @@
-package com.psb.phoneshopV1.entity.exception;
+package com.psb.phoneshopV1.exception;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;

@@ -1,4 +1,4 @@
-package com.psb.phoneshopV1.entity.controller;
+package com.psb.phoneshopV1.controller;
 
 import java.util.List;
 
