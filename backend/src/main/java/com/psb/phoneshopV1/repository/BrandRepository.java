@@ -9,5 +9,6 @@ import com.psb.phoneshopV1.entity.Brand;
 
 @Repository
 public interface BrandRepository extends JpaRepository<Brand, Integer> {
-	List<Brand> findByName(String name);
+	
+	List<Brand> findByNameContainingIgnoreCase(String name);// Generates: WHERE LOWER(p.name) LIKE LOWER('%keyword%')
 }
