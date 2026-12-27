@@ -27,7 +27,7 @@ public class BrandSpec implements Specification<Brand> {
 			predicates.add(id);
 		}
 		if(brandFilter.getName() != null) {
-			Predicate name = brand.get("name").in(brandFilter.getName());
+			Predicate name = criteriaBuilder.like(brand.get("name"), "%" + brandFilter.getName().toLowerCase() + "%");
 			predicates.add(name);
 		}
 		return criteriaBuilder.and(predicates.toArray(Predicate[]::new));
