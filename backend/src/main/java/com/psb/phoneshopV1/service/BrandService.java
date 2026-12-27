@@ -8,7 +8,7 @@ import com.psb.phoneshopV1.entity.Brand;
 public interface BrandService {
 	Brand create(Brand brand);
 	Brand get(Integer id);
-	List<Brand> gets();
+	List<Brand> gets(String name);
 	Brand update(Integer id, BrandDTO dto);
 	void delete(Integer id);
 }

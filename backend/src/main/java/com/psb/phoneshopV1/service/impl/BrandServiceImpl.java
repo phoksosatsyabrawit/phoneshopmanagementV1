@@ -31,8 +31,8 @@ public class BrandServiceImpl implements BrandService {
 	}
 
 	@Override
-	public List<Brand> gets() {
-		return brandRepository.findAll();
+	public List<Brand> gets(String name) {
+		return brandRepository.findByName(name);
 	}
 
 	@Override

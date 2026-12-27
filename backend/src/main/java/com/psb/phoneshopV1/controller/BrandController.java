@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.psb.phoneshopV1.dto.BrandDTO;
@@ -41,9 +42,9 @@ public class BrandController {
 		return ResponseEntity.ok(BrandMapper.INSTNACE.toBrandDto(brand));
 	}
 	
-	@GetMapping
-	public ResponseEntity<?> gets(){
-		List<Brand> ListBrands = brandService.gets().stream().collect(Collectors.toList());
+	@GetMapping("filter")
+	public ResponseEntity<?> gets(@RequestParam String name){
+		List<Brand> ListBrands = brandService.gets(name).stream().collect(Collectors.toList());
 		return ResponseEntity.ok(ListBrands);
 	}
 	
