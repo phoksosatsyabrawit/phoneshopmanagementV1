@@ -1,7 +1,7 @@
 package com.psb.phoneshopV1.controller;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,10 +42,10 @@ public class BrandController {
 		return ResponseEntity.ok(BrandMapper.INSTNACE.toBrandDto(brand));
 	}
 	
-	@GetMapping("filter")
-	public ResponseEntity<?> gets(@RequestParam String name){
-		List<Brand> ListBrands = brandService.gets(name).stream().collect(Collectors.toList());
-		return ResponseEntity.ok(ListBrands);
+	@GetMapping
+	public ResponseEntity<?> gets(@RequestParam Map<String, String> param){
+		List<Brand> ListBrands = brandService.gets(param);
+		return ResponseEntity.ok(ListBrands);	
 	}
 	
 	@PutMapping("{id}")
