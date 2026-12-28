@@ -2,6 +2,7 @@ package com.psb.phoneshopV1.specification;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.domain.Specification;
@@ -32,5 +33,17 @@ public class BrandSpec implements Specification<Brand> {
 		}
 		return criteriaBuilder.and(predicates.toArray(Predicate[]::new));
 	}
-
+	
+	public static BrandFilter specFilter(Map<String, String> param){
+		BrandFilter brandFilter = new BrandFilter();
+		if(param.containsKey("id")) {
+			String id = param.get("id");
+			brandFilter.setId(Integer.parseInt(id));
+		}
+		if(param.containsKey("name")) {
+			String name = param.get("name");
+			brandFilter.setName(name);
+		}
+		return brandFilter;
+	}
 }

@@ -1,8 +1,8 @@
 package com.psb.phoneshopV1.controller;
 
-import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.psb.phoneshopV1.dto.BrandDTO;
+import com.psb.phoneshopV1.dto.PageDTO;
 import com.psb.phoneshopV1.entity.Brand;
 import com.psb.phoneshopV1.mapper.BrandMapper;
 import com.psb.phoneshopV1.service.BrandService;
@@ -44,8 +45,9 @@ public class BrandController {
 	
 	@GetMapping
 	public ResponseEntity<?> gets(@RequestParam Map<String, String> param){
-		List<Brand> ListBrands = brandService.gets(param);
-		return ResponseEntity.ok(ListBrands);	
+		Page<Brand> pageBrands = brandService.gets(param);
+		PageDTO page = new PageDTO(pageBrands);
+		return ResponseEntity.ok(page);	
 	}
 	
 	@PutMapping("{id}")
