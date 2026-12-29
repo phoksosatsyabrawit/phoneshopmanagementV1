@@ -28,7 +28,7 @@ public class BrandRepositoryTest {
 		//when
 		List<Brand> filterByName = brandRepository.findByNameContainingIgnoreCase("a");
 		//then
-		//assertEquals(2, filterByName.size());
+		assertEquals(2, filterByName.size());
 		assertEquals("samsung", filterByName.get(1).getName());
 		assertEquals(2, filterByName.get(1).getId());
 	}
