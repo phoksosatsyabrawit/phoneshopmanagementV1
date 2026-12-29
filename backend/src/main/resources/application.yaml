@@ -1,13 +1,20 @@
 spring:
   application:
-    name: phoneshopV1
+    name: 
   datasource:
-    url: jdbc:postgresql://localhost:5432/phoneshopV1
-    username: admin
-    password: brawitadmin95
+    url: jdbc:h2:mem:test
+    username: sa
+    password: 
   jpa:
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
+  h2:
+   console:
+     enabled: true
+     path: /h2-console
+     settings:
+       trace: false
+       web-allow-others: false
